@@ -1,0 +1,19 @@
+#include "still_ripple_ops.h"
+
+extern "C" int cedar_spruce();
+extern "C" void still_signal();
+extern "C" void placid_canyon();
+extern "C" void prime_ember();
+extern "C" void amber_harbor();
+
+int main() {
+    still_ripple::equal_subset_partition_possible();
+    still_ripple::gnome_sort_walk();
+    still_ripple::compute_hofstadter_q_sequence();
+    still_ripple::interleave_morton_2d();
+    still_signal();
+    placid_canyon();
+    prime_ember();
+    amber_harbor();
+    return cedar_spruce();
+}
