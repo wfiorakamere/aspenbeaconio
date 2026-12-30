@@ -10,6 +10,8 @@ int main() {
     still_ripple::equal_subset_partition_possible();
     still_ripple::gnome_sort_walk();
     still_ripple::compute_hofstadter_q_sequence();
+    still_ripple::interleave_morton_2d();
+    still_ripple::encode_vlq_midi_delta();
     still_signal();
     placid_canyon();
     prime_ember();
