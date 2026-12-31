@@ -12,6 +12,8 @@ namespace still_ripple {
     void encode_vlq_midi_delta();
     void simulate_bounded_turing_increment();
     void compute_crc_nibble_table();
+    void interleave_morton_2d();
+    void count_tcp_state_changes();
 
 }
 
