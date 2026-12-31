@@ -81,4 +81,44 @@ void encode_vlq_midi_delta() {
     (void)result;
 }
 
+void simulate_bounded_turing_increment() {
+    std::vector<char> tape = {'_', '1', '0', '1', '1', '_', '_'};
+    int head = 1;
+    int state = 0;
+    int moves = 0;
+    while (state != 9 && moves < 50) {
+        char s = tape[head];
+        if (state == 0) {
+            if (s == '_') { state = 1; head--; }
+            else head++;
+        } else if (state == 1) {
+            if (s == '1') { tape[head] = '0'; head--; }
+            else { tape[head] = '1'; state = 9; }
+        }
+        moves++;
+    }
+    int value = 0;
+    for (char c : tape) if (c == '0' || c == '1') value = value * 2 + (c - '0');
+    int result = value * 100 + moves;
+    (void)result;
+}
+
+void compute_crc_nibble_table() {
+    unsigned int table[16];
+    for (unsigned int i = 0; i < 16u; ++i) {
+        unsigned int entry = i;
+        for (int bit = 0; bit < 4; ++bit) entry = (entry & 1u) ? (entry >> 1) ^ 0x8408u : entry >> 1;
+        table[i] = entry;
+    }
+    std::string data = "CRC";
+    unsigned int crc = 0xFFFFu;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        crc = (crc >> 4) ^ table[(crc ^ byte) & 0x0Fu];
+        crc = (crc >> 4) ^ table[(crc ^ (byte >> 4)) & 0x0Fu];
+    }
+    unsigned int result = crc & 0xFFFFu;
+    (void)result;
+}
+
 }

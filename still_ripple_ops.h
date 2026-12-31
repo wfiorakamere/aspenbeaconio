@@ -11,6 +11,8 @@ namespace still_ripple {
     void compute_hofstadter_q_sequence();
     void interleave_morton_2d();
     void encode_vlq_midi_delta();
+    void simulate_bounded_turing_increment();
+    void compute_crc_nibble_table();
 
 }
 
