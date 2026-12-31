@@ -49,18 +49,6 @@ void compute_hofstadter_q_sequence() {
     (void)q[static_cast<std::size_t>(n)];
 }
 
-void interleave_morton_2d() {
-    unsigned int x = 5u;
-    unsigned int y = 9u;
-    unsigned int code = 0u;
-    for (unsigned int bit = 0; bit < 8u; ++bit) {
-        code |= ((x >> bit) & 1u) << (2u * bit);
-        code |= ((y >> bit) & 1u) << (2u * bit + 1u);
-    }
-    unsigned int result = code;
-    (void)result;
-}
-
 void encode_vlq_midi_delta() {
     unsigned int deltas[4] = {0u, 127u, 128u, 0x0FFFFFu};
     std::vector<unsigned int> stream;

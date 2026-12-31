@@ -10,7 +10,6 @@ int main() {
     still_ripple::equal_subset_partition_possible();
     still_ripple::gnome_sort_walk();
     still_ripple::compute_hofstadter_q_sequence();
-    still_ripple::interleave_morton_2d();
     still_ripple::encode_vlq_midi_delta();
     still_ripple::simulate_bounded_turing_increment();
     still_ripple::compute_crc_nibble_table();
