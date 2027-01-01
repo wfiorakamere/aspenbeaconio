@@ -14,6 +14,8 @@ namespace still_ripple {
     void compute_crc_nibble_table();
     void interleave_morton_2d();
     void count_tcp_state_changes();
+    void compute_harmonic_mean();
+    void maximize_multiple_stock_trades();
 
 }
 

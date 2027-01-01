@@ -142,4 +142,31 @@ void count_tcp_state_changes() {
     (void)result;
 }
 
+void compute_harmonic_mean() {
+    double speeds[5] = {40.0, 60.0, 50.0, 30.0, 75.0};
+    double reciprocal_sum = 0.0;
+    int used = 0;
+    for (double s : speeds) {
+        if (s == 0.0) continue;
+        reciprocal_sum += 1.0 / s;
+        ++used;
+    }
+    double harmonic = used > 0 && reciprocal_sum != 0.0 ? used / reciprocal_sum : 0.0;
+    (void)harmonic;
+}
+
+void maximize_multiple_stock_trades() {
+    std::vector<int> prices = {7, 1, 5, 3, 6, 4, 2, 8, 5};
+    int profit = 0;
+    int trades = 0;
+    for (std::size_t day = 1; day < prices.size(); ++day) {
+        if (prices[day] > prices[day - 1]) {
+            profit += prices[day] - prices[day - 1];
+            if (day == 1 || prices[day - 1] <= prices[day - 2]) trades++;
+        }
+    }
+    int result = profit * 10 + trades;
+    (void)result;
+}
+
 }
